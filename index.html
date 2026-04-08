@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHYAMA | Premium 3D Shopping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37; /* Gold theme */
+            --glass: rgba(255, 255, 255, 0.1);
+            --dark: #0f0f0f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000 100%);
+            z-index: -1;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .hero-text h1 {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-3d {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(var(--primary), transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products { padding: 50px 8%; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.5s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotateZ(2deg);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card img { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+
+        .btn {
+            background: var(--primary);
+            color: black;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        /* --- ADMIN PANEL MODAL --- */
+        #adminModal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            z-index: 2000;
+            width: 400px;
+            border: 1px solid var(--primary);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #333;
+            border: none;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo">SHYAMA</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#" onclick="toggleAdmin()">Admin Login</a>
+            <a href="#"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Elevate <br> Your Style</h1>
+            <p>Luxury meets 3D technology. Discover SHYAMA Originals.</p>
+            <button class="btn">Shop Collection</button>
+        </div>
+        <div class="hero-3d">
+            <i class="fas fa-gem" style="font-size: 150px; color: white;"></i>
+        </div>
+    </section>
+
+    <section class="products">
+        <h2 style="text-align: center; font-size: 2.5rem;">Trending Now</h2>
+        <div class="grid" id="productGrid">
+            <div class="card">
+                <img src="https://via.placeholder.com/300x350/222/fff?text=Premium+Watch" alt="Watch">
+                <h3>Golden Chrono</h3>
+                <p>$299.00</p>
+                <button class="btn">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/300x350/222/fff?text=Dark+Luxury" alt="Perfume">
+                <h3>Midnight Scent</h3>
+                <p>$150.00</p>
+                <button class="btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="overlay" id="overlay" onclick="toggleAdmin()"></div>
+    <div id="adminModal">
+        <h2 style="margin-bottom: 20px; color: var(--primary);">Admin Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button class="btn" style="width: 100%;" onclick="showDashboard()">Login</button>
+        
+        <div id="addProductForm" style="display:none; margin-top:20px;">
+            <hr style="margin: 20px 0; opacity: 0.2;">
+            <h3>Add New Product</h3>
+            <input type="text" id="pName" placeholder="Product Name">
+            <input type="text" id="pPrice" placeholder="Price (e.g. $99)">
+            <button class="btn" style="width: 100%;" onclick="addNewProduct()">Upload to SHYAMA</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleAdmin() {
+            const modal = document.getElementById('adminModal');
+            const overlay = document.getElementById('overlay');
+            const display = modal.style.display === 'block' ? 'none' : 'block';
+            modal.style.display = display;
+            overlay.style.display = display;
+        }
+
+        function showDashboard() {
+            document.getElementById('addProductForm').style.display = 'block';
+            alert("Login Successful! Now you can add products.");
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('pName').value;
+            const price = document.getElementById('pPrice').value;
+            
+            if(name && price) {
+                const grid = document.getElementById('productGrid');
+                const newCard = `
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x350/333/fff?text=${name}" alt="New">
+                        <h3>${name}</h3>
+                        <p>${price}</p>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                `;
+                grid.innerHTML += newCard;
+                alert("Product Added to SHYAMA Store!");
+                toggleAdmin();
+            } else {
+                alert("Please fill all details");
+            }
+        }
+    </script>
+</body>
+</html>
